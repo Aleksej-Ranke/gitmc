@@ -56,8 +56,25 @@ class GitRepository(private val worldPath: Path) {
     // ─── Core Git Operations ─────────────────────────────────────────────────
 
     fun status(): GitOperationResult<GitStatus> = withGit { g ->
-        val s = g.status().call()
-        val branch = g.repository.branch ?: "HEAD"
+        val branch = try { g.repository.branch ?: "main" } catch (_: Exception) { "main" }
+        // On a freshly-initialised repo (no commits) JGit throws because HEAD
+        // cannot be resolved yet. Treat that as a clean empty working tree.
+        val s = try {
+            g.status().call()
+        } catch (_: NoHeadException) {
+            return@withGit GitOperationResult.Success(
+                GitStatus(currentBranch = branch, added = emptyList(), modified = emptyList(),
+                    deleted = emptyList(), untracked = emptyList(), isClean = true)
+            )
+        } catch (e: Exception) {
+            if (e.message?.contains("cannot be resolved") == true || e.message?.contains("HEAD") == true) {
+                return@withGit GitOperationResult.Success(
+                    GitStatus(currentBranch = branch, added = emptyList(), modified = emptyList(),
+                        deleted = emptyList(), untracked = emptyList(), isClean = true)
+                )
+            }
+            throw e
+        }
         GitOperationResult.Success(
             GitStatus(
                 currentBranch = branch,
@@ -100,7 +117,7 @@ class GitRepository(private val worldPath: Path) {
         val listMode = if (includeRemote) ListBranchCommand.ListMode.ALL else null
         val cmd = g.branchList()
         if (listMode != null) cmd.setListMode(listMode)
-        val currentBranch = g.repository.branch
+        val currentBranch = try { g.repository.branch } catch (_: Exception) { "" }
         val refs = cmd.call().map { ref ->
             val name = Repository.shortenRefName(ref.name)
             val isRemote = ref.name.startsWith(Constants.R_REMOTES)
