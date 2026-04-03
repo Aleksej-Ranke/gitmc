@@ -1,0 +1,30 @@
+{
+  "screen.gitmc.title": "GitMC",
+
+  "key.gitmc.open_gui": "Open GitMC",
+  "category.gitmc": "GitMC",
+
+  "advancement.gitmc.first_commit.title": "First Commit",
+  "advancement.gitmc.first_commit.description": "Save your world's state for the first time.",
+
+  "advancement.gitmc.branching_out.title": "Branching Out",
+  "advancement.gitmc.branching_out.description": "Create your first Git branch.",
+
+  "advancement.gitmc.time_traveler.title": "Time Traveler",
+  "advancement.gitmc.time_traveler.description": "Check out a previous commit and travel back in time.",
+
+  "advancement.gitmc.push_to_the_world.title": "Push to the World",
+  "advancement.gitmc.push_to_the_world.description": "Push your world to a remote repository.",
+
+  "advancement.gitmc.safety_net.title": "Safety Net",
+  "advancement.gitmc.safety_net.description": "Enable auto-commit to never lose progress again.",
+
+  "advancement.gitmc.region_restore.title": "Surgical Precision",
+  "advancement.gitmc.region_restore.description": "Restore specific region files from a past commit.",
+
+  "advancement.gitmc.tag_youre_it.title": "Tag, You're It!",
+  "advancement.gitmc.tag_youre_it.description": "Mark an important moment with a Git tag.",
+
+  "advancement.gitmc.stash_master.title": "Stash Master",
+  "advancement.gitmc.stash_master.description": "Stash your changes for later."
+}

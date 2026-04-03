@@ -1,0 +1,40 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "gitmc",
+  "version": "${version}",
+  "name": "GitMC",
+  "description": "Git version control for your Minecraft worlds. Commit, branch, and restore your world with a full Git workflow.",
+  "authors": [
+    "Alek"
+  ],
+  "contact": {
+    "sources": "https://github.com/alek/gitmc"
+  },
+  "license": "MIT",
+  "icon": "assets/gitmc/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "de.alek.GitMc",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "de.alek.GitMcClient",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.5",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
