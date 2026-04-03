@@ -42,9 +42,18 @@ class GitRepository(private val worldPath: Path) {
         }
     }
 
-    fun init(): GitOperationResult<Unit> = runCatching {
+    fun init(authorName: String = "GitMC"): GitOperationResult<Unit> = runCatching {
         git = Git.init().setDirectory(worldPath.toFile()).call()
         writeGitignore()
+        // Create an initial commit so HEAD always points to a real ref.
+        // Without this, any status/branch call on an empty repo throws
+        // "HEAD cannot be resolved" because refs/heads/main doesn't exist yet.
+        val g = git!!
+        g.add().addFilepattern(".").call()
+        g.commit()
+            .setMessage("Initial snapshot")
+            .setAuthor(authorName, "$authorName@gitmc")
+            .call()
         GitOperationResult.Success(Unit)
     }.getOrElse { GitOperationResult.Failure("Failed to init repository: ${it.message}", it) }
 

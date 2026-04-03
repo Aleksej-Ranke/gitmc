@@ -155,7 +155,7 @@ object GitManager {
             ?: return@withContext GitOperationResult.Failure("Not in a singleplayer world.")
 
         val repository = GitRepository(path)
-        val result = repository.init()
+        val result = repository.init(authorName = Minecraft.getInstance().user.name)
         if (result.isSuccess) {
             repository.open()
             repo = repository
